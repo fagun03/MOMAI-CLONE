@@ -1,0 +1,68 @@
+.marquee-section{
+
+    width:100%;
+
+    overflow:hidden;
+
+    background:#fff;
+
+    border-top:1px solid #ece8f7;
+
+    border-bottom:1px solid #ece8f7;
+
+    padding:28px 0;
+}
+
+.marquee{
+
+    overflow:hidden;
+
+    white-space:nowrap;
+}
+
+.marquee-content{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    animation:moveLeft 65s linear infinite;
+}
+
+.marquee-content span{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:65px;
+
+    color:#6e54a6;
+
+    margin:0 70px;
+
+    font-weight:400;
+}
+
+.star{
+
+    font-size:48px !important;
+
+    color:#9B73FF;
+
+    margin:0 40px !important;
+}
+
+@keyframes moveLeft{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:translateX(-50%);
+
+    }
+
+}

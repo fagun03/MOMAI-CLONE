@@ -1,0 +1,253 @@
+/* ─── Fonts ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap');
+
+/* ─── Section wrapper ────────────────────────────────────── */
+.gallery-section {
+  width: 100%;
+  background: #fff;
+  padding: 180px 0 100px;          /* top space before header */
+  box-sizing: border-box;
+}
+
+/* ─── Header block ───────────────────────────────────────── */
+.gallery-header{
+    display:flex;
+    flex-wrap: wrap;
+    align-items:flex-end;      /* pushes description lower */
+    gap:0;
+    padding:0 48px 60px;
+    position:relative;
+}
+
+.gallery-eyebrow {
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.50em;
+  color: #7b5ea7;                 /* muted purple, same as screenshot */
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.gallery-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 100px;
+  font-weight: 400;
+  color: #1a1228;
+  line-height: 1.05;
+  margin: 0;
+  flex: 1 1 auto;
+  letter-spacing: -0.01em;
+}
+
+.gallery-title em {
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(90deg, #4c2f82 0%, #8a5fc7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gallery-description{
+    font-family:'Montserrat',sans-serif;
+    font-size:15px;
+    color:#5d5d67;
+    line-height:1.75;
+
+    max-width:560px;
+    width:500px;
+
+    text-align:left;
+    letter-spacing:0;
+
+    flex-shrink:0;
+
+    position:relative;
+    top:1px;    /* Move only the grey text downward */
+    left: 90px;  /* Move only the grey text rightward */
+}
+
+/* ─── Grid ───────────────────────────────────────────────── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;                         /* flush tiles like reference */
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* ─── Individual tile ────────────────────────────────────── */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;           /* portrait tiles */
+  background: #f5f3f8;
+}
+
+.gallery-item + .gallery-item {
+  margin-left: 15px;               /* tiny gap between tiles */
+}
+
+/* reset gap for row starts */
+.gallery-item:nth-child(4n + 1) {
+  margin-left: 20px;
+}
+
+/* use actual gap instead for cleanliness */
+.gallery-grid {
+  gap: 20px;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── Overlay (hidden by default) ────────────────────────── */
+.gallery-overlay{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+
+    padding:22px;
+
+    opacity:0;
+    transition:opacity .35s ease;
+
+    background:none;
+}
+
+/* Bottom glow only */
+.gallery-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto; /* covers bottom 38% of tile */
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 22px 20px;
+  height: 15%;
+  background: linear-gradient(
+    to top,
+    rgba(90, 40, 140, 0.78) 0%,
+    rgba(120, 60, 180, 0.35) 55%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.gallery-overlay-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gallery-item-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.gallery-item-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.88);
+  text-transform: uppercase;
+}
+
+.gallery-arrow {
+  font-size: 18px;
+  color: #fff;
+  align-self: flex-end;
+  transition: transform 0.25s ease;
+}
+
+/* ─── Hover state ────────────────────────────────────────── */
+.gallery-item:hover .gallery-img {
+  transform: scale(1.045);
+}
+ 
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+ 
+.gallery-item:hover {
+  box-shadow: inset 0 -40px 40px -10px rgba(107, 63, 160, 0.25),
+              0 0 22px 6px rgba(107, 63, 160, 0.18);
+}
+ 
+.gallery-item:hover .gallery-arrow {
+  transform: translateX(4px);
+}
+
+/* ─── CTA button ─────────────────────────────────────────── */
+.gallery-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 64px;
+  margin-bottom: 80px;            /* space below button */
+}
+
+.gallery-cta-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6b3fa0;
+  background: transparent;
+  border: 1.5px solid #6b3fa0;
+  border-radius: 999px;
+  padding: 16px 44px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.gallery-cta-btn:hover {
+  background: #6b3fa0;
+  color: #fff;
+  box-shadow: 0 6px 28px rgba(107, 63, 160, 0.35);
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-header {
+    padding: 0 24px 40px;
+    flex-direction: column;
+  }
+  .gallery-description {
+    text-align: left;
+    margin: 16px 0 0;
+    max-width: 100%;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 24px;
+  }
+}

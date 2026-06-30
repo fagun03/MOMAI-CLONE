@@ -1,0 +1,291 @@
+/* ===========================
+   COLLECTIONS
+=========================== */
+
+.collections{
+    width:100%;
+    padding:120px 55px;
+    background:#fff;
+}
+
+/* ------------------------ */
+/* Heading */
+/* ------------------------ */
+
+.collection-tag{
+    font-size:10px;
+    letter-spacing:4px;
+    color:#6f37d8;
+    margin-bottom:40px;
+}
+
+.collections-heading{
+    display: grid;
+    grid-template-columns: 2.5fr 0.9fr;
+    align-items: center;
+    gap: 80px;
+    margin-bottom: 70px;
+}
+
+.collections-heading h2{
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(5rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: .96;
+    letter-spacing: -2px;
+    color: #111;
+    word-spacing: -12px;
+}
+
+.collections-heading h2 em{
+    
+    
+    font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(90deg, #4c2f82 0%, #8a5fc7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+    
+
+
+    display: inline-block;
+    transform: translateY(2px);
+    
+
+}
+
+
+.collections-heading p{
+    max-width: 360px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #5c5b69;
+    justify-self: end;
+}
+
+
+/* ------------------------ */
+/* Grid */
+/* ------------------------ */
+
+
+.collections-grid{
+
+    display:grid;
+
+    grid-template-columns:1.65fr 1fr;
+
+    grid-template-areas:
+
+    "left top"
+
+    "left middle"
+
+    "bottom bottom";
+
+    gap:26px;
+
+    margin-top:60px;
+
+}
+
+.large{
+
+    grid-area:left;
+
+    height:720px;        /* was around 900 */
+
+}
+
+.collections-grid .collection-card:nth-child(2){
+
+    grid-area:top;
+
+    height:345px;
+
+}
+
+.collections-grid .collection-card:nth-child(3){
+
+    grid-area:middle;
+
+    height:345px;
+    width: 600px;
+
+}
+
+.wide{
+
+    grid-area:bottom;
+
+    height:320px;
+
+}
+
+
+/* ------------------------ */
+/* Cards */
+/* ------------------------ */
+
+.collection-card{
+
+    overflow:hidden;
+
+    position:relative;
+
+    border-radius:0;
+
+}
+
+.collection-card img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:1s;
+
+}
+
+.collection-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+
+/* Dark Gradient */
+
+.collection-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(104, 86, 163, 0.28),
+        rgba(97, 81, 135, 0.12),
+        transparent
+    );
+    transition:.6s;
+}
+
+
+/* ------------------------ */
+/* Overlay */
+/* ------------------------ */
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:5;
+
+    color:white;
+
+    pointer-events:none;
+
+}
+
+/* Top Number */
+
+.card-number{
+
+    position:absolute;
+
+    top:26px;
+
+    left:28px;
+
+    font-size:11px;
+
+    letter-spacing:6px;
+
+    font-weight:500;
+
+    text-transform:uppercase;
+
+}
+
+/* Bottom Content */
+
+.card-content{
+
+    position:absolute;
+
+    left:28px;
+
+    bottom:32px;
+
+}
+
+/* Category */
+
+.card-category{
+
+    font-size:11px;
+
+    letter-spacing:6px;
+
+    margin-bottom:18px;
+
+    text-transform:uppercase;
+
+}
+
+/* Title */
+
+.card-content h3{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:55px;
+
+    font-weight:300;
+
+    line-height:.95;
+
+    margin-bottom:26px;
+
+    color:#fff;
+
+}
+
+/* Discover */
+
+.discover-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    letter-spacing:5px;
+
+    font-size:12px;
+
+    font-weight:500;
+
+    cursor:pointer;
+
+    pointer-events:auto;
+
+}
+
+.discover-link .arrow{
+
+    transition:.35s ease;
+
+}
+
+.collection-card:hover .arrow{
+
+    transform:translateX(8px);
+
+}
